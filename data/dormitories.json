@@ -1,0 +1,80 @@
+{
+    "campus": "Вектор",
+    "fictional": true,
+    "buildings": [
+        {
+            "id": "A",
+            "name": "Альфа",
+            "floors": 9,
+            "rooms": 180,
+            "wifi": "ALPHA-WIFI",
+            "manager": "Морозова Елена Викторовна",
+            "phone": "1001"
+        },
+        {
+            "id": "B",
+            "name": "Бета",
+            "floors": 5,
+            "rooms": 100,
+            "wifi": "BETA-WIFI",
+            "manager": "Соколов Андрей Игоревич",
+            "phone": "1002"
+        },
+        {
+            "id": "C",
+            "name": "Гамма",
+            "floors": 12,
+            "rooms": 240,
+            "wifi": "GAMMA-WIFI",
+            "manager": "Волкова Марина Олеговна",
+            "phone": "1003"
+        }
+    ],
+    "services": {
+        "duty": {
+            "name": "Дежурная служба",
+            "phone": "1100",
+            "schedule": "Круглосуточно"
+        },
+        "electricity": {
+            "name": "Электрик",
+            "employee": "Орлов Дмитрий Сергеевич",
+            "phone": "1201"
+        },
+        "plumbing": {
+            "name": "Сантехник",
+            "employee": "Котов Алексей Павлович",
+            "phone": "1202"
+        },
+        "internet": {
+            "name": "IT-специалист",
+            "employee": "Лебедев Максим Андреевич",
+            "phone": "1203"
+        },
+        "maintenance": {
+            "name": "Мастер по ремонту",
+            "employee": "Васильев Иван Романович",
+            "phone": "1204"
+        },
+        "passes": {
+            "name": "Бюро пропусков",
+            "phone": "1301"
+        },
+        "accommodation": {
+            "name": "Отдел заселения",
+            "phone": "1302"
+        }
+    },
+    "schedules": {
+        "administration": "Пн-Пт, 09:00-18:00",
+        "maintenance": "Пн-Сб, 09:00-20:00",
+        "laundry": "Ежедневно, 08:00-22:00"
+    },
+    "rules": {
+        "quiet_hours": "23:00-07:00",
+        "resident_access": "Круглосуточно по пропуску",
+        "guest_access": "08:00-22:00 по гостевому пропуску",
+        "laundry": "Использование по предварительной записи",
+        "accommodation": "Паспорт, направление на заселение и заявление"
+    }
+}
