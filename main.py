@@ -1,21 +1,28 @@
-def get_response(message):
-    return "Ваше обращение получено."
+from agent import process_message
 
 
 def main():
-    print("Добро пожаловать в DormFix AI!")
-    print("Техническая поддержка студенческого общежития.")
-    print("Для завершения работы введите /exit.")
+    print("=" * 50)
+    print("E.R.I.S. — Error Reporting & Incident System")
+    print("Студенческий городок «Вектор»")
+    print("Демонстрационный режим")
+    print("Введите /exit для завершения работы")
+    print("=" * 50)
 
     while True:
         message = input("\nВы: ").strip()
 
         if message.lower() == "/exit":
-            print("DormFix AI: До свидания!")
+            print("ERIS: Завершение работы.")
             break
 
-        response = get_response(message)
-        print("DormFix AI:", response)
+        if not message:
+            continue
+
+        category, answer = process_message(message)
+
+        print(f"[CATEGORY: {category.upper()}]")
+        print(f"ERIS: {answer}")
 
 
 if __name__ == "__main__":
