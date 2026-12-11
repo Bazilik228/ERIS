@@ -1,3 +1,4 @@
+from event_log import create_case_id, log_event
 from classifier import classify
 from knowledge_base import load_json, find_entry, render_answer
 from ai_client import analyze_message
@@ -19,7 +20,7 @@ def queue_ticket(category, topic, knowledge_id, answer):
     )
 
 
-def process_message(message):
+def _process_message(message, case_id):
     action = check_message(message)
     if action == "danger":
         return queue_ticket(
@@ -54,6 +55,7 @@ def process_message(message):
 
     if result is None:
         print("[ERIS] Активирован резервный режим.")
+        log_event(case_id, "fallback", action="ai_unavailable")
         category = classify(message)
         entry = find_entry(message, knowledge_base)
     else:
@@ -95,3 +97,23 @@ def process_message(message):
 
     else:
         return category, "Уточните ваш запрос. Я специализируюсь на вопросах обслуживания студгородка «Вектор»."
+
+def process_message(message):
+    case_id = create_case_id()
+
+    log_event(case_id, "received")
+
+    category, answer = _process_message(message, case_id)
+
+    if "Не удалось сохранить заявку" in answer:
+        action = "ticket_error"
+    elif "Обращение зарегистрировано" in answer:
+        action = "escalated"
+    elif category == "unknown":
+        action = "refused"
+    else:
+        action = "answered"
+
+    log_event(case_id, "completed", category, action)
+
+    return category, answer
