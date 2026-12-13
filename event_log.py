@@ -15,7 +15,7 @@ def prev_hash():
     try:
         with open(LOG_PATH, "r", encoding="utf-8") as file:
             return json.loads(file.readlines()[-1])["hash"]
-    except FileNotFoundError, IndexError:
+    except (FileNotFoundError, IndexError):
         return "0"*64
             
 def log_event(case_id, activity, category=None, action=None):
