@@ -225,3 +225,9 @@ __marimo__/
 .env
 
 data/tickets.jsonl
+
+/data/portal.sqlite3*
+/data/events.jsonl
+/data/settings.ini
+/data/startup.log
+/data/events.jsonl
